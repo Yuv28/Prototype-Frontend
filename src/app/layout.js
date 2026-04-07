@@ -1,3 +1,4 @@
+import { PlayerProvider } from "../context/PlayerContext";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -19,11 +20,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className="bg-gray-50 text-gray-900">
+  <PlayerProvider>
+    <div className="max-w-4xl mx-auto p-6">
+      {children}
+    </div>
+  </PlayerProvider>
+</body>
     </html>
   );
 }
